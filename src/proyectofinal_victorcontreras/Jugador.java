@@ -4,10 +4,13 @@
  */
 package proyectofinal_victorcontreras;
 
-/**
- *
- * @author victo
- */
 public class Jugador {
+    int fila;
+    int columna;
     
+    public void Jugador(){
+        fila =0;
+        columna = 0;
+        
+    }
 }

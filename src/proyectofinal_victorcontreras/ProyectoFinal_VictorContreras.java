@@ -13,7 +13,8 @@ public static int[][] matrizLaberinto = new int[filas][columna];
 public static  ArrayList<String> eventos = new ArrayList<>();
 public static Jugador jugador = new Jugador();
     public static void main(String[] args) {
-        
+        reiniciarJuego();
+        Mostrarmenu();
     }
     public static void Mostrarmenu(){
         System.out.println("---Menu---");
@@ -25,15 +26,19 @@ public static Jugador jugador = new Jugador();
         int op = leer.nextInt();
         switch(op){
             case 1:
+                moverJugador();
                 break;
             case 2: 
+                mostrarEventos();
                 break;
             case 3:
+                reiniciarJuego();
                 break;
             case 4:
-                break;
-                
+                System.out.println(" Terminaste el juego ");
+                return;
         }
+        Mostrarmenu();
     }
     public static void generarLaberinto(){
         for (int i = 0; i < filas; i++) {
@@ -52,10 +57,21 @@ public static Jugador jugador = new Jugador();
                     System.out.println(" j ");
                     
                 }else{
-                    System.out.println(" "+matrizLaberinto[i][j]+" ");
+                    System.out.print(" "+matrizLaberinto[i][j]+" ");
                 }
             }
             System.out.println();
+        }
+    }
+    public static void mostrarEventos(){
+        System.out.println("Eventos");
+        if (eventos.size() == 0) {
+            System.out.println(" No tienes eventos ");
+            
+        }else{
+            for (int i = 0; i < eventos.size(); i++) {
+                System.out.println("  -  "+eventos.get(i));
+            }
         }
     }
     public static void moverJugador(){
@@ -79,8 +95,29 @@ public static Jugador jugador = new Jugador();
         }else if (movi == 4) {
             nuevaColumna ++;
         }
-        if (true) {
-            
+        validar();
+        if (matrizLaberinto[jugador.fila][jugador.columna] == 2) {
+            eventos.add("Encontró un tesoro");
+            matrizLaberinto[jugador.fila][jugador.columna] = 0;
+        }
+        if (matrizLaberinto[jugador.fila][jugador.columna] == 3) {
+            eventos.add("Cayó en una trampa");
+        }
+        esMeta();
+        imprimirLaberinto();
+    }
+    public static void validar() {
+        if (jugador.fila < 0) {
+            jugador.fila = 0;
+        }
+        if (jugador.fila >= filas) {
+            jugador.fila = filas - 1;
+        }
+        if (jugador.columna < 0) {
+            jugador.columna = 0;
+        }
+        if (jugador.columna >= columna) {
+            jugador.columna = columna - 1;
         }
     }
     public static void contarTesoros(){
@@ -108,7 +145,18 @@ public static Jugador jugador = new Jugador();
         }
     }
     public static void esMeta(){
-        
+        if (jugador.fila == filas -1 && jugador.columna == columna -1) {
+            System.out.println("LLEGASTE A LA META");
+            eventos.add("LLego a la meta");
+        }else{
+            System.out.println("Todavia no llegas a la meta");
+        }
     }
+    public static void reiniciarJuego(){
+        generarLaberinto();
+        jugador = new Jugador();
+        eventos.clear();// para limpiar la lista de eventos asi no se combinan
+        System.out.println("Reiniciando Juego");
+    }   
     
 }
