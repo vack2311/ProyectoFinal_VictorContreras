@@ -15,7 +15,7 @@ public static Jugador jugador = new Jugador();
     public static void main(String[] args) {
         
     }
-    public static void menu(){
+    public static void Mostrarmenu(){
         System.out.println("---Menu---");
         System.out.println("1. Jugar ");
         System.out.println("2. Eventos ");
@@ -35,7 +35,7 @@ public static Jugador jugador = new Jugador();
                 
         }
     }
-    public static void generar(){
+    public static void generarLaberinto(){
         for (int i = 0; i < filas; i++) {
             for (int j = 0; j < columna; j++) {
                 matrizLaberinto[i][j] = (int) (Math.random() *4);
@@ -44,7 +44,7 @@ public static Jugador jugador = new Jugador();
         matrizLaberinto[0][0] = 0;
         matrizLaberinto[filas -1 ][columna -1] = 0;
     }
-    public static void imprimir(){
+    public static void imprimirLaberinto(){
         System.out.println(" LABERINTO ");
         for (int i = 0; i < filas; i++) {
             for (int j = 0; j < columna; j++) {
@@ -58,7 +58,7 @@ public static Jugador jugador = new Jugador();
             System.out.println();
         }
     }
-    public static void movimiento(){
+    public static void moverJugador(){
         int movi;
         do {
             System.out.println("Movimientos ");
@@ -79,6 +79,36 @@ public static Jugador jugador = new Jugador();
         }else if (movi == 4) {
             nuevaColumna ++;
         }
+        if (true) {
+            
+        }
+    }
+    public static void contarTesoros(){
+        int total = 0;
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columna; j++) {
+                if (matrizLaberinto[i][j]==2) {
+                    total++;
+                    
+                }
+            }
+            System.out.println("Total de tesoros: "+total);
+            
+        }
+    }
+    public static void contarTrampas(){
+        int total = 0;
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columna; j++) {
+                if (matrizLaberinto[i][j] == 3) {
+                    total++;
+                }
+            }
+            System.out.println("Total de trampas: " + total);
+        }
+    }
+    public static void esMeta(){
+        
     }
     
 }
