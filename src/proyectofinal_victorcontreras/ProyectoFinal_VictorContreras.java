@@ -3,18 +3,82 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package proyectofinal_victorcontreras;
-
-/**
- *
- * @author victo
- */
+import java.util.Scanner;
+import java.util.ArrayList;
 public class ProyectoFinal_VictorContreras {
-
-    /**
-     * @param args the command line arguments
-     */
+public static Scanner leer = new Scanner(System.in);
+public static int filas = 9;
+public static int columna = 9;
+public static int[][] matrizLaberinto = new int[filas][columna];
+public static  ArrayList<String> eventos = new ArrayList<>();
+public static Jugador jugador = new Jugador();
     public static void main(String[] args) {
-        // TODO code application logic here
+        
+    }
+    public static void menu(){
+        System.out.println("---Menu---");
+        System.out.println("1. Jugar ");
+        System.out.println("2. Eventos ");
+        System.out.println("3. Reiniciar juego ");
+        System.out.println("4. Salir");
+        
+        int op = leer.nextInt();
+        switch(op){
+            case 1:
+                break;
+            case 2: 
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+                
+        }
+    }
+    public static void generar(){
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columna; j++) {
+                matrizLaberinto[i][j] = (int) (Math.random() *4);
+            }
+        }
+        matrizLaberinto[0][0] = 0;
+        matrizLaberinto[filas -1 ][columna -1] = 0;
+    }
+    public static void imprimir(){
+        System.out.println(" LABERINTO ");
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columna; j++) {
+                if (i == jugador.fila && j == jugador.columna ) {
+                    System.out.println(" j ");
+                    
+                }else{
+                    System.out.println(" "+matrizLaberinto[i][j]+" ");
+                }
+            }
+            System.out.println();
+        }
+    }
+    public static void movimiento(){
+        int movi;
+        do {
+            System.out.println("Movimientos ");
+            System.out.println("1. Arriba");
+            System.out.println("2. Abajo");
+            System.out.println("3. Izquierda");
+            System.out.println("4. Derecha");
+            movi = leer.nextInt();
+        } while (movi <1 || movi > 4);
+        int nuevaFila = jugador.fila;
+        int nuevaColumna = jugador.columna;
+        if (movi == 1) {
+            nuevaFila--;
+        }else if (movi == 2) {
+            nuevaFila++;
+        }else if (movi == 3) {
+            nuevaColumna--;
+        }else if (movi == 4) {
+            nuevaColumna ++;
+        }
     }
     
 }
