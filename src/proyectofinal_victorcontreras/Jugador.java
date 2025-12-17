@@ -5,12 +5,15 @@
 package proyectofinal_victorcontreras;
 
 public class Jugador {
-    int fila;
-    int columna;
+    public int fila;
+    public int columna;
+    public int vidas;
+    public int dinero;
     
-    public void Jugador(){
+    public Jugador(){
         fila =0;
         columna = 0;
-        
+        vidas = 10;
+        dinero = 0;
     }
 }
